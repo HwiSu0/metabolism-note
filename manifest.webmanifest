@@ -1,7 +1,7 @@
 {
-  "name": "물질대사 노트",
-  "short_name": "물질대사",
-  "description": "세포호흡·광합성 내신 대비 플래시카드, 퀴즈, 모의시험",
+  "name": "생명과학 노트",
+  "short_name": "생명과학",
+  "description": "효소·유전·DNA 복제·세포막 내신 대비 플래시카드, 퀴즈, 모의시험",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
