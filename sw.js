@@ -1,4 +1,4 @@
-const CACHE = 'mbnote-e644e060';
+const CACHE = 'mbnote-fcc9127c';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

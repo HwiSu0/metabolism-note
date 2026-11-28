@@ -218,6 +218,25 @@ td.r,th.r{text-align:right}
 #mk-time.low{color:var(--bad)}
 .running main{padding-bottom:80px}
 
+/* exam */
+.modes.one{grid-template-columns:1fr}
+.mode .state{align-self:flex-start;margin-top:6px;color:var(--accent)}
+.mode .state.idle{background:var(--line-2);color:var(--ink-2);font-weight:500}
+.pts{color:var(--ink-3);font-size:13px;white-space:nowrap}
+.dtable{margin:12px 0 4px}
+.dtable table{font-size:13.5px}
+.dtable th,.dtable td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.dtable th{background:var(--line-2);color:var(--ink-2);font-weight:500}
+.dnote{font-size:12px;color:var(--ink-3);margin-top:4px;text-align:right}
+.fq{padding:24px 0;border-bottom:1px solid var(--line-2)}
+.fq h3{font-size:16px;font-weight:700;margin:0 0 8px}
+.fsub{margin-top:18px}
+.fsub textarea,.xs-copy{display:block;width:100%;min-height:104px;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;line-height:1.6;resize:vertical}
+.fsub textarea:focus,.xs-copy:focus{outline:none;border-color:var(--accent);background:var(--surface)}
+.xs-copy{font-size:13px;min-height:160px}
+.fans{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--line-2);white-space:pre-line;font-size:15px}
+.fans.none{color:var(--ink-3)}
+
 /* sheet */
 .sheet-wrap{position:fixed;inset:0;z-index:20;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
 .sheet-panel{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:var(--surface);border-radius:18px 18px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
@@ -322,11 +341,12 @@ const UNITS = [
   {id:'u12', name:'대장균·진핵세포의 DNA 복제'},
   {id:'u13', name:'세포막과 인지질'},
   {id:'u14', name:'막단백질과 유동성 실험'},
-  {id:'u15', name:'세포막 유동성과 지질뗏목'}
+  {id:'u15', name:'세포막 유동성과 지질뗏목'},
+  {id:'u16', name:'사람의 유전과 유전병'}
 ];
 const CHAPTERS = [
   {id:'enz',  name:'효소',      units:['u1','u2','u3']},
-  {id:'gen',  name:'유전',      units:['u4','u5','u6','u7','u8','u9','u10']},
+  {id:'gen',  name:'유전',      units:['u4','u5','u16','u6','u7','u8','u9','u10']},
   {id:'rep',  name:'DNA 복제',  units:['u11','u12']},
   {id:'mem',  name:'세포막',    units:['u13','u14','u15']}
 ];
@@ -815,6 +835,156 @@ const QUIZ = [
 ['u15','콜레스테롤의 역할로 옳은 것만을 <보기>에서 있는 대로 고른 것은?\n\nㄱ. 상온에서 인지질 분자를 고정하여 막을 안정화한다.\nㄴ. 상온에서 막의 유동성을 증가시킨다.\nㄷ. 매우 낮은 온도에서 막이 고체화되는 것을 막는다.',B2,2,'ㄴ. 상온에서는 유동성을 감소시킨다.']
 ];
 
+CARDS.push(
+['u11','보존적 복제 가설의 예상 결과','원래 이중 가닥은 그대로, 새 이중 가닥은 모두 새로 합성\n1세대: 무거운 띠 : 가벼운 띠 = 1 : 1\n2세대: 무거운 띠 : 가벼운 띠 = 1 : 3\n→ 중간 띠가 나타나지 않음'],
+['u11','반보존적 복제 가설의 예상 결과','이중 가닥마다 원래 가닥 1개 + 새 가닥 1개\n1세대: 중간 띠만\n2세대: 중간 : 가벼운 = 1 : 1\n3세대: 중간 : 가벼운 = 1 : 3'],
+['u11','분산적 복제 가설의 예상 결과','원래 DNA 조각이 새 가닥들에 흩어져 섞임\n모든 세대에서 띠가 1개만 나타남\n1세대: 중간 위치 / 2세대: 중간과 가벼운 띠 사이 (¹⁴N이 3/4)\n→ 세대가 지날수록 가벼운 쪽으로 이동'],
+['u11','메셀슨-스탈 실험의 가설 배제 근거','1세대 중간 띠 1개 → 보존적 복제 배제 (무거운·가벼운 띠가 없음)\n2세대 중간 : 가벼운 = 1 : 1 (띠 2개) → 분산적 복제 배제 (분산적이면 띠가 1개)'],
+['u11','반보존적 복제의 n세대 띠 비율','n세대 DNA 2ⁿ개 중 ¹⁵N 가닥을 가진 DNA는 항상 2개\n중간 : 가벼운 = 2 : (2ⁿ − 2) = 1 : (2ⁿ⁻¹ − 1)'],
+['u11','DNA를 열 변성(단일 가닥)시켜 원심분리하면?','반보존적·보존적: ¹⁵N 단일 가닥 띠와 ¹⁴N 단일 가닥 띠 2개 (1세대는 1 : 1)\n분산적: 모든 가닥에 ¹⁵N과 ¹⁴N이 섞여 있어 중간 밀도의 띠 1개'],
+['u16','사람의 유전 연구가 어려운 이유','① 한 세대가 길다\n② 자손의 수가 적다\n③ 인위적인 교배(실험)가 불가능하다\n④ 대립 형질이 복잡하고 뚜렷하지 않으며 환경의 영향을 많이 받는다\n⑤ 염색체 수가 많고 유전자 구성이 복잡하다'],
+['u16','사람의 유전 연구 방법','가계도 조사: 형질의 우열, 상염색체·성염색체 유전 여부\n쌍둥이 연구: 1란성과 2란성 비교 → 유전과 환경의 영향\n집단 조사: 많은 사람을 조사해 형질의 분포·유전자 빈도 파악\n염색체·DNA 분석: 핵형 분석, 유전자 분석'],
+['u16','쌍둥이 연구','1란성 쌍둥이는 유전자 구성이 같음 → 둘의 형질 차이는 환경의 영향\n1란성과 2란성의 일치율을 비교 → 1란성 일치율이 훨씬 높으면 유전의 영향이 큰 형질'],
+['u16','DNA 상대량으로 유전자 위치 판단','남자의 체세포 1개당 한 대립유전자의 DNA 상대량이 2 → 상염색체 유전 (X 연관이면 남자는 최대 1)\n남자에게서 두 대립유전자의 DNA 상대량 합이 1 → X 염색체 유전'],
+['u16','상염색체 유전이라고 판단하는 근거','열성 형질인 어머니의 아들이 정상 → 상염색체 유전\n우성 형질인 아버지의 딸이 정상 → 상염색체 유전\n(X 연관이면 각각 아들·딸이 반드시 발현)'],
+['u16','감수 1분열 비분리','상동 염색체가 분리되지 않음\n생식세포: n+1 2개, n−1 2개 (정상 없음)\nn+1 생식세포에 서로 다른 상동 염색체(예: 어머니의 두 X, 아버지의 X와 Y)가 함께 들어감'],
+['u16','감수 2분열 비분리','염색 분체가 분리되지 않음\n생식세포: 정상 n 2개, n+1 1개, n−1 1개\nn+1 생식세포에 똑같은 염색체(같은 대립유전자) 2개가 들어감'],
+['u16','XXY 자녀의 비분리 시기 추적','어머니의 같은 X 2개(XʳXʳ) → 어머니 감수 2분열\n어머니의 서로 다른 X 2개(XᴿXʳ) → 어머니 감수 1분열\n아버지의 X와 Y를 함께 받음 → 아버지 감수 1분열'],
+['u16','다운 증후군 / 에드워드 증후군','다운: 21번 염색체 3개 (47)\n에드워드: 18번 염색체 3개 (47)\n상염색체 이상이라 남녀 모두 나타남'],
+['u16','터너 증후군 / 클라인펠터 증후군','터너: 44 + X (45), 여자\n클라인펠터: 44 + XXY (47), 남자'],
+['u16','염색체 구조 이상','결실: 일부가 없어짐\n중복: 일부가 반복됨\n역위: 일부가 거꾸로 붙음\n전좌: 일부가 비상동 염색체로 옮겨 붙음'],
+['u16','고양이 울음 증후군 / 만성 골수성 백혈병','고양이 울음 증후군: 5번 염색체 일부 결실\n만성 골수성 백혈병: 9번과 22번 염색체 사이의 전좌'],
+['u16','핵형 분석으로 알 수 있는 것','염색체의 수와 구조 이상 (다운·터너·클라인펠터, 결실·전좌 등)\n유전자 돌연변이(낫 모양 적혈구 빈혈증 등)는 알 수 없음'],
+['u16','복대립 유전 (ABO식 혈액형)','한 형질에 3가지 이상의 대립유전자가 관여\nIᴬ = Iᴮ > i → 유전자형 6가지, 표현형 4가지']
+);
+CHECKS.push(
+['u11','ox','보존적 복제 가설에 따르면 ¹⁴N 배지 1세대에서 무거운 띠와 가벼운 띠가 1 : 1로 나타난다.',true,''],
+['u11','ox','분산적 복제 가설에 따르면 ¹⁴N 배지 2세대에서 중간 띠와 가벼운 띠가 1 : 1로 나타난다.',false,'분산적 복제면 띠가 항상 1개이며, 2세대에서는 중간과 가벼운 띠 사이에 나타난다.'],
+['u11','bl','반보존적 복제에서 ¹⁴N 배지 5세대의 중간 띠 : 가벼운 띠 = 1 : (__)이다.','15','2⁵⁻¹ − 1 = 15'],
+['u11','ox','메셀슨-스탈 실험의 2세대 결과(띠 2개)로 분산적 복제 가설을 배제할 수 있다.',true,''],
+['u11','ox','보존적 복제 가설에 따르면 2세대까지 중간 띠는 나타나지 않는다.',true,''],
+['u16','ox','사람은 한 세대가 길고 자손의 수가 적어 유전 연구가 어렵다.',true,''],
+['u16','ox','사람은 원하는 형질끼리 인위적으로 교배할 수 있다.',false,'사람은 인위적인 교배(실험)가 불가능하다.'],
+['u16','bl','1란성 쌍둥이와 2란성 쌍둥이를 비교하여 유전과 환경의 영향을 알아보는 방법을 ____ 연구라 한다.','쌍둥이',''],
+['u16','ox','감수 1분열에서 비분리가 일어나면 형성된 생식세포는 모두 염색체 수가 비정상이다.',true,'n+1 2개, n−1 2개'],
+['u16','ox','감수 2분열 비분리로 생긴 n+1 생식세포에는 서로 다른 상동 염색체가 함께 들어 있다.',false,'감수 2분열 비분리면 같은 염색체(염색 분체 유래) 2개가 들어 있다. 서로 다른 상동 염색체가 들어가는 것은 감수 1분열 비분리.'],
+['u16','bl','다운 증후군은 (__)번 염색체가 3개이다.','21',''],
+['u16','bl','클라인펠터 증후군의 성염색체 구성은 ____이다.','XXY',''],
+['u16','ox','터너 증후군인 사람의 체세포 염색체 수는 47이다.',false,'45 (44 + X)'],
+['u16','bl','염색체 일부가 비상동 염색체로 옮겨 붙는 구조 이상을 ____라 한다.','전좌',''],
+['u16','ox','고양이 울음 증후군은 5번 염색체 일부의 결실로 나타난다.',true,''],
+['u16','ox','남자의 체세포 1개당 어떤 대립유전자의 DNA 상대량이 2이면 그 유전자는 X 염색체에 있다.',false,'X 연관이면 남자는 최대 1이다. 2이면 상염색체에 있다.'],
+['u16','ox','낫 모양 적혈구 빈혈증은 핵형 분석으로 확인할 수 있다.',false,'유전자 돌연변이라 핵형 분석으로 알 수 없다.']
+);
+QUIZ.push(
+['u11','¹⁵N 배지에서 기른 대장균을 ¹⁴N 배지로 옮겨 배양하였다. 2세대 DNA에서 무거운 띠 : 가벼운 띠 = 1 : 3으로 나타나는 복제 가설은?',['보존적 복제','반보존적 복제','분산적 복제','반보존적 복제와 분산적 복제','세 가설 모두'],0,'보존적 복제에서는 원래 이중 가닥(무거운)이 1개 그대로 남고, 나머지 3개는 모두 새로 합성(가벼운)된다.'],
+['u11','분산적 복제 가설에 따라 예상되는 메셀슨-스탈 실험 결과로 옳은 것은?',['1세대에서 무거운 띠와 가벼운 띠가 1 : 1로 나타난다.','1세대에서 중간 띠만, 2세대에서 중간 띠와 가벼운 띠가 1 : 1로 나타난다.','모든 세대에서 띠가 1개만 나타나며, 세대가 지날수록 가벼운 쪽으로 이동한다.','2세대에서 무거운 띠가 다시 나타난다.','모든 세대에서 중간 띠만 나타난다.'],2,''],
+['u11','¹⁴N 배지 1세대 DNA를 열처리하여 단일 가닥으로 분리한 뒤 평형침전 원심분리하였다. 반보존적 복제와 분산적 복제에서 예상되는 결과를 옳게 짝지은 것은?',['반보존적: 띠 1개(중간) / 분산적: 띠 2개','반보존적: 띠 2개(¹⁵N 가닥, ¹⁴N 가닥) / 분산적: 띠 1개(중간)','두 가설 모두 띠 2개','두 가설 모두 띠 1개','반보존적: 무거운 띠만 / 분산적: 가벼운 띠만'],1,'반보존적이면 각 가닥은 온전한 ¹⁵N 가닥 또는 ¹⁴N 가닥이다. 분산적이면 모든 가닥에 ¹⁵N과 ¹⁴N이 섞여 있다.'],
+['u11','메셀슨-스탈 실험 결과에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?\n\nㄱ. 1세대에서 중간 띠만 나타난 결과로 보존적 복제 가설이 배제된다.\nㄴ. 2세대에서 띠가 2개 나타난 결과로 분산적 복제 가설이 배제된다.\nㄷ. 3세대에서 중간 띠 : 가벼운 띠 = 1 : 7이다.',B1,2,'ㄷ. 3세대 DNA 8개 중 중간 DNA는 2개 → 2 : 6 = 1 : 3'],
+['u16','사람의 유전 연구가 어려운 이유로 옳지 않은 것은?',['한 세대가 길다.','자손의 수가 적다.','인위적인 교배가 불가능하다.','형질이 환경의 영향을 많이 받는다.','염색체 수가 적어 유전자 구성이 단순하다.'],4,'사람은 염색체 수가 많고 유전자 구성이 복잡하다.'],
+['u16','정상 아버지와 적록 색맹 어머니 사이에서 적록 색맹인 딸이 태어났다. 딸은 터너 증후군의 염색체 이상을 보이며, 부모 중 한 명의 생식세포 형성 과정에서 성염색체 비분리가 1회 일어났다. 이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은? (단, 제시된 비분리 이외의 돌연변이는 고려하지 않는다.)\n\nㄱ. 딸의 체세포 1개당 염색체 수는 45이다.\nㄴ. 딸의 X 염색체는 어머니에게서 물려받았다.\nㄷ. 성염색체 비분리는 어머니의 생식세포 형성 과정에서 일어났다.',B1,2,'딸은 색맹(Xᵃ)이므로 정상 아버지의 Xᴬ를 받지 않았다 → 성염색체가 없는 정자(아버지 비분리)와 어머니의 Xᵃ 난자가 수정'],
+['u16','정상 아버지(XᴬY)와 보인자 어머니(XᴬXᵃ) 사이에서 적록 색맹인 클라인펠터 증후군 아들(XXY)이 태어났다. 비분리가 일어난 사람과 시기를 옳게 짝지은 것은? (단, 비분리는 1회 일어났다.)',['아버지, 감수 1분열','아버지, 감수 2분열','어머니, 감수 1분열','어머니, 감수 2분열','알 수 없다'],3,'색맹이려면 X가 모두 Xᵃ → XᵃXᵃY. 같은 Xᵃ 2개가 어머니에게서 → 감수 2분열 비분리'],
+['u16','염색체 이상과 그 원인의 연결이 옳지 않은 것은?',['다운 증후군 – 21번 염색체 3개','터너 증후군 – 44 + X','클라인펠터 증후군 – 44 + XXY','고양이 울음 증후군 – 5번 염색체 일부 결실','만성 골수성 백혈병 – 18번 염색체 3개'],4,'만성 골수성 백혈병은 9번과 22번 염색체 사이의 전좌. 18번 염색체 3개는 에드워드 증후군.'],
+['u16','어떤 유전 형질 (가)에 대해 표는 남자 P의 체세포 1개당 대립유전자 E와 e의 DNA 상대량이다. 이에 대한 설명으로 옳은 것은? (단, 돌연변이는 고려하지 않는다.)\n\nP: E 2, e 0',['(가)의 유전자는 X 염색체에 있다.','(가)의 유전자는 상염색체에 있다.','P는 E와 e를 모두 가진다.','P의 어머니는 반드시 ee이다.','(가)는 반성유전한다.'],1,'남자는 X가 1개이므로 X 연관이면 DNA 상대량이 최대 1이다. E가 2 → 상염색체.']
+);
+
+/* 기출형 모의고사: 1차 시험 형식 (선다형 7문항 30점 + 서술형 9문항 70점)
+   mcq: {pre, data, q, bogi, o, a, pts, ex}   frq: {pts, pre, data, sub:[{q, pts, data}]}
+   data: {head:[], rows:[[]], note} */
+const OX5 = ['ㄱ','ㄷ','ㄱ, ㄴ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'];
+const OX5b = ['ㄱ','ㄴ','ㄱ, ㄷ','ㄴ, ㄷ','ㄱ, ㄴ, ㄷ'];
+const ASK = '이에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?';
+const EXAMS = [
+{id:'m1', title:'2차 대비 모의고사 1회', min:50,
+ desc:'효소 · 유전 · 사람의 유전 · DNA 복제 · 세포막',
+ mcq:[
+  {pts:3.7, pre:'표는 효소 E의 반응에 저해제 X~Z를 각각 처리했을 때의 겉보기 Km과 Vmax를 나타낸 것이다. X~Z는 경쟁적 저해제, 무경쟁적 저해제, 비경쟁적 저해제를 순서 없이 나타낸 것이다.',
+   data:{head:['처리','Km (mM)','Vmax (μM/min)'], rows:[['없음','2','100'],['X','6','100'],['Y','1','50'],['Z','2','50']]},
+   q:ASK, bogi:'ㄱ. X는 효소의 활성 부위에 결합한다.\nㄴ. Y는 ES 복합체에만 결합한다.\nㄷ. Z를 처리했을 때 라인위버-버크 그래프의 x절편은 저해제가 없을 때와 같다.',
+   o:OX5, a:4, ex:'X: Km만 증가 → 경쟁적 저해제 (활성 부위에 결합)\nY: Km과 Vmax가 모두 1/2 → 무경쟁적 저해제 (ES에만 결합)\nZ: Km 그대로, Vmax 감소 → 비경쟁적 저해제, x절편 −1/Km이 같다.'},
+  {pts:4.4, pre:'표는 효소 E가 기질 S₁~S₃을 각각 분해할 때의 Km과 kcat을 나타낸 것이다. 효소 E의 농도 [Et]는 2 μM이다.',
+   data:{head:['기질','Km (mM)','kcat (s⁻¹)'], rows:[['S₁','0.5','50'],['S₂','5','1000'],['S₃','0.1','5']]},
+   q:ASK, bogi:'ㄱ. 효소 E와의 친화력이 가장 큰 기질은 S₃이다.\nㄴ. S₂를 기질로 할 때 Vmax는 2 mM/s이다.\nㄷ. 기질 농도가 Km보다 매우 낮을 때, 같은 농도에서 반응 속도가 가장 빠른 기질은 S₁이다.',
+   o:['ㄱ','ㄴ','ㄷ','ㄱ, ㄴ','ㄴ, ㄷ'], a:3, ex:'Km이 가장 작은 S₃의 친화력이 가장 크다.\nVmax = kcat[Et] = 1000 s⁻¹ × 2 μM = 2000 μM/s = 2 mM/s\n[S] ≪ Km이면 V₀ = (kcat/Km)[Et][S]. kcat/Km은 S₁ 100, S₂ 200, S₃ 50 (s⁻¹mM⁻¹)이므로 S₂가 가장 빠르다.'},
+  {pts:4.4, pre:'어떤 식물에서 대립유전자 A와 a, B와 b는 같은 염색체에 있으며, A는 a에 대해, B는 b에 대해 각각 완전 우성이다. 표는 유전자형이 AaBb인 개체 P를 자가수분하여 얻은 자손의 표현형 비율을 나타낸 것이다.',
+   data:{head:['표현형','A_B_','A_bb','aaB_','aabb'], rows:[['비율(%)','51','24','24','1']]},
+   q:ASK, bogi:'ㄱ. P에서 A와 B는 상반연관되어 있다.\nㄴ. A와 B 사이의 교차율은 10%이다.\nㄷ. P를 aabb와 검정교배하면 자손의 표현형 비는 A_B_ : A_bb : aaB_ : aabb = 1 : 4 : 4 : 1이다.',
+   o:OX5b, a:2, ex:'aabb = 1% → ab 생식세포 비율 = √0.01 = 0.1 < 0.25 → ab는 재조합형 → 상반연관\n1/(2n+2) = 0.1 → n = 4 → AB : Ab : aB : ab = 1 : 4 : 4 : 1 → 교차율 2/10 = 20%'},
+  {pts:4.4, pre:'다음은 어떤 가족의 유전 형질 (가)에 대한 자료이다.\n• (가)는 대립유전자 H와 h에 의해 결정되며, H는 h에 대해 완전 우성이다.\n• 표는 가족 구성원의 성별, (가)의 발현 여부, 체세포 1개당 h의 DNA 상대량을 나타낸 것이다.',
+   data:{head:['구성원','성별','(가) 발현','h의 DNA 상대량'], rows:[['아버지','남','○','0'],['어머니','여','×','2'],['자녀 1','여','?','1'],['자녀 2','남','×','?']], note:'○: 발현됨, ×: 발현 안 됨'},
+   q:ASK+' (단, 돌연변이는 고려하지 않으며, H와 h 각각의 1개당 DNA 상대량은 1이다.)',
+   bogi:'ㄱ. (가)의 유전자는 X 염색체에 있다.\nㄴ. (가)는 열성 형질이다.\nㄷ. 자녀 2의 동생이 남자일 때, 이 아이에게서 (가)가 발현될 확률은 1/2이다.',
+   o:OX5, a:0, ex:'아버지는 h가 없는데 (가)가 발현 → (가)는 H에 의한 우성 형질\n상염색체 유전이면 아버지(HH)의 자녀는 모두 H를 받아 발현되어야 하는데 자녀 2는 발현 안 됨 → X 염색체 유전\n아들은 X를 어머니(XʰXʰ)에게서 받으므로 발현 확률은 0'},
+  {pts:4.4, pre:'다음은 어떤 가족의 유전 형질 (가)에 대한 자료이다.\n• (가)는 X 염색체에 있는 대립유전자 R와 r에 의해 결정되며, R는 r에 대해 완전 우성이다. (가)는 r에 의해 나타난다.\n• 표는 구성원의 성별, (가)의 발현 여부, 체세포 1개당 r의 DNA 상대량을 나타낸 것이다.\n• 부모 중 한 명의 생식세포 형성 과정에서 성염색체 비분리가 1회 일어나 형성된 생식세포가 정상 생식세포와 수정되어 아들이 태어났다. 아들은 클라인펠터 증후군의 염색체 이상을 보인다.',
+   data:{head:['구성원','성별','(가) 발현','r의 DNA 상대량'], rows:[['아버지','남','×','0'],['어머니','여','×','1'],['아들','남','○','2']], note:'○: 발현됨, ×: 발현 안 됨'},
+   q:ASK+' (단, 제시된 비분리 이외의 돌연변이와 교차는 고려하지 않으며, R와 r 각각의 1개당 DNA 상대량은 1이다.)',
+   bogi:'ㄱ. 아들의 체세포 1개당 염색체 수는 47이다.\nㄴ. 염색체 비분리는 어머니의 감수 1분열에서 일어났다.\nㄷ. 아들이 가진 X 염색체는 모두 어머니에게서 물려받았다.',
+   o:['ㄱ','ㄷ','ㄱ, ㄴ','ㄱ, ㄷ','ㄴ, ㄷ'], a:3, ex:'아들은 XXY이고 r가 2개 → XʳXʳY. 아버지(XᴿY)는 r가 없으므로 두 Xʳ는 모두 어머니(XᴿXʳ)에게서 왔다.\n같은 Xʳ 2개가 한 난자에 들어감 → 염색 분체가 분리되지 않은 감수 2분열 비분리'},
+  {pts:3.7, pre:'', q:'세포막의 지질에 대한 설명으로 옳은 것만을 <보기>에서 있는 대로 고른 것은?',
+   bogi:'ㄱ. 포스파티딜콜린은 주로 세포막의 세포질 쪽 층에 분포한다.\nㄴ. 스크램블레이스는 ATP를 소모하여 인지질의 비대칭 분포를 형성한다.\nㄷ. 스핑고미엘린은 골지체 막의 내강 쪽 층에서 합성되어 세포막의 외층에 배열된다.',
+   o:OX5, a:1, ex:'ㄱ. 포스파티딜콜린은 외층에 주로 분포한다.\nㄴ. 스크램블레이스는 ATP 없이 인지질을 무작위로 이동시켜 비대칭을 해제한다.'},
+  {pts:5, pre:'다음은 생어법을 이용하여 어떤 DNA의 염기 서열을 분석한 실험이다.\n(가) 분석할 DNA를 변성시킨 후 표지된 프라이머를 주형 가닥에 혼성화시킨다.\n(나) 다량의 dNTP, DNA 중합효소와 함께 ddATP, ddTTP, ddCTP, ddGTP 중 한 종류를 소량씩 넣은 반응액 4개를 준비하여 DNA를 합성한다.\n(다) 4개의 반응액을 동일한 겔에서 전기영동한다. 표는 프라이머 바로 뒤 7개 염기에 해당하는 띠가 나타난 반응액을, 가장 멀리 이동한 띠부터 순서대로 나타낸 것이다.',
+   data:{head:['띠 순서','1','2','3','4','5','6','7'], rows:[['반응액','ddCTP','ddTTP','ddATP','ddATP','ddGTP','ddCTP','ddTTP']], note:'1이 가장 멀리 이동한 띠'},
+   q:ASK+' (단, 제시된 7개 염기 이외는 고려하지 않는다.)',
+   bogi:'ㄱ. 주형 가닥에서 이 부위의 염기 서열은 5′-AGCTTAG-3′이다.\nㄴ. ddATP를 넣은 반응액에서는 길이가 서로 다른 DNA 조각이 2종류 생성된다.\nㄷ. 반응액에 넣는 ddNTP의 농도를 높이면 길이가 긴 DNA 조각의 비율이 증가한다.',
+   o:OX5, a:2, ex:'짧은 조각(멀리 이동)부터 읽으면 새 가닥 5′-CTAAGCT-3′\n주형 가닥은 상보적·역평행 → 3′-GATTCGA-5′ = 5′-AGCTTAG-3′\nA가 2번 → 2종류\nddNTP 농도↑ → 더 일찍 종결 → 짧은 조각 비율 증가'}
+ ],
+ frq:[
+  {pts:13, pre:'다음은 효소 반응 E + S ⇌ ES → E + P (속도 상수 k₁, k₋₁, k₂)에 대한 문항이다.', sub:[
+   {pts:4, q:'정상 상태 가정을 이용하여 미카엘리스-멘텐 식 V₀ = Vmax[S] / (Km + [S])를 유도하시오. (단, [Et] = [E] + [ES], V₀ = k₂[ES], Vmax = k₂[Et]이다.)'},
+   {pts:3, q:'Km을 속도 상수로 나타내고, Km과 기질에 대한 친화력의 관계를 쓰시오. 또, Km을 해리상수 Kd와 같다고 볼 수 있는 조건을 쓰시오.'},
+   {pts:2, q:'라인위버-버크 식을 쓰고, 이 그래프에서 Km과 Vmax를 구하는 방법을 쓰시오.'},
+   {pts:4, q:'표는 효소 E에 저해제 X와 Y를 각각 처리했을 때의 겉보기 Km과 Vmax이다. X와 Y의 저해 유형을 각각 쓰고, 저해제가 결합하는 대상과 라인위버-버크 그래프의 변화를 포함하여 근거를 서술하시오.',
+    data:{head:['처리','Km (mM)','Vmax (μM/min)'], rows:[['없음','4','80'],['X','12','80'],['Y','4','40']]}}
+  ]},
+  {pts:10, pre:'메셀슨과 스탈은 ¹⁵N 배지에서 여러 세대 배양한 대장균을 ¹⁴N 배지로 옮겨 배양하면서, 세대마다 DNA를 추출하여 염화세슘(CsCl) 용액에서 평형침전 원심분리하였다. (단, ¹⁵N-¹⁵N DNA의 띠를 무거운 띠, ¹⁴N-¹⁴N DNA의 띠를 가벼운 띠, ¹⁵N-¹⁴N DNA의 띠를 중간 띠라고 한다.)', sub:[
+   {pts:2, q:'평형침전 원심분리에서 DNA가 특정 위치에 띠를 형성하는 원리를 서술하시오.'},
+   {pts:4, q:'보존적, 반보존적, 분산적 복제 가설 각각에 대해 ¹⁴N 배지에서 1세대, 2세대 배양한 DNA의 예상 띠 위치와 비율을 쓰시오.'},
+   {pts:2, q:'실제 결과는 1세대에서 중간 띠 1개, 2세대에서 중간 띠 : 가벼운 띠 = 1 : 1이었다. 1세대 결과와 2세대 결과로 각각 어떤 가설이 배제되는지 근거와 함께 쓰시오.'},
+   {pts:2, q:'¹⁴N 배지에서 n세대 배양했을 때 중간 띠 : 가벼운 띠의 비를 n을 이용하여 나타내고, 풀이 과정을 쓰시오.'}
+  ]},
+  {pts:5, pre:'다음은 사람의 유전 연구에 대한 문항이다.', sub:[
+   {pts:3, q:'사람의 유전 연구가 어려운 이유를 3가지 서술하시오.'},
+   {pts:2, q:'이러한 어려움을 극복하기 위해 사용하는 사람의 유전 연구 방법을 2가지 쓰고, 각 방법으로 알 수 있는 것을 쓰시오.'}
+  ]},
+  {pts:8, pre:'어떤 식물에서 세 유전자 A, B, C는 같은 염색체에 있으며, 대립유전자 A, B, C는 각각 a, b, c에 대해 완전 우성이다. 표는 유전자형이 AaBbCc인 개체를 aabbcc인 개체와 검정교배하여 얻은 자손 1000개체의 표현형별 개체 수이다.',
+   data:{head:['표현형','개체 수','표현형','개체 수'], rows:[['ABC','47','aBC','3'],['ABc','378','aBc','72'],['AbC','72','abC','378'],['Abc','3','abc','47']], note:'대문자는 우성 표현형, 소문자는 열성 표현형'},
+   sub:[
+   {pts:2, q:'부모형과 이중 교차형을 각각 쓰고, 세 유전자의 배열 순서를 근거와 함께 쓰시오.'},
+   {pts:2, q:'A−B 사이와 B−C 사이의 교차율을 각각 구하고, 유전자 지도를 거리(cM)와 함께 나타내시오.'},
+   {pts:2, q:'A−C 사이의 교차율을 구하고, 이 값이 A−C 사이의 지도 거리와 다른 이유를 쓰시오.'},
+   {pts:2, q:'이중 교차에 대한 일치계수와 간섭률을 구하고, 일치계수가 1보다 작게 나타나는 이유를 쓰시오.'}
+  ]},
+  {pts:9, pre:'다음은 DNA 복제에 관여하는 효소와 단백질에 대한 문항이다.', sub:[
+   {pts:3, q:'대장균 DNA 중합효소 I, II, III 각각에 대해 3′→5′ 핵산말단가수분해효소 활성, 5′→3′ 핵산말단가수분해효소 활성, 5′→3′ 중합효소 활성의 유무(O/X)와 주된 기능을 쓰시오.'},
+   {pts:2, q:'3′→5′ 핵산말단가수분해효소 활성에 의한 교정 판독 과정을 서술하시오.'},
+   {pts:2, q:'대장균의 복제 개시 과정을 DnaA, DnaB, DnaC, SSB, DNA 회전효소의 역할을 모두 포함하여 서술하시오.'},
+   {pts:2, q:'진핵세포의 DNA가 복제될 때마다 말단이 짧아지는 이유와, 텔로머레이스가 이를 해결하는 방법을 서술하시오.'}
+  ]},
+  {pts:8, pre:'다음은 세포막을 구성하는 지질에 대한 문항이다.', sub:[
+   {pts:2, q:'세포막의 세포질 쪽 층(내층)과 세포 바깥쪽 층(외층)에 주로 분포하는 지질을 각각 2가지 이상 쓰시오.'},
+   {pts:3, q:'플립파아제, 플롭파아제, 스크램블레이스를 ATP 사용 여부, 이동시키는 인지질과 이동 방향을 기준으로 비교하시오.'},
+   {pts:2, q:'세포 사멸이 일어날 때 세포막에서 일어나는 변화와, 대식세포가 사멸 중인 세포를 인식하는 과정을 서술하시오.'},
+   {pts:1, q:'스핑고미엘린이 세포막의 외층에 분포하게 되는 과정을 합성 장소와 관련지어 쓰시오.'}
+  ]},
+  {pts:7, pre:'다음은 세포막의 유동성에 대한 문항이다.', sub:[
+   {pts:2, q:'FRAP 실험의 과정을 쓰고, 광표백한 부위의 형광이 다시 회복되는 이유를 쓰시오.'},
+   {pts:2, q:'콜레스테롤이 상온과 매우 낮은 온도에서 세포막의 유동성에 미치는 영향을 각각 서술하시오.'},
+   {pts:2, q:'지질뗏목의 특징을 3가지 쓰고, 지질뗏목이 세포에 주는 이점을 쓰시오.'},
+   {pts:1, q:'차가운 바다에 사는 동물의 세포막 지질 구성의 특징을 유동성과 관련지어 쓰시오.'}
+  ]},
+  {pts:6, pre:'다음은 어떤 유전자의 DNA 비주형 가닥 일부와, 이로부터 만들어진 단백질의 아미노산 서열이다.\n\nDNA 비주형 가닥: 5′-ATG TTC GAA CCT-3′\n아미노산 서열: Met - Phe - Glu - Pro\n\n코돈표 일부 — AUG: Met, UUC·UUU: Phe, GAA: Glu, CCU: Pro, UCG: Ser, AAC: Asn', sub:[
+   {pts:2, q:'비주형 가닥의 4번째 염기 T가 결실되었을 때 만들어지는 아미노산 서열(앞의 3개)을 쓰고, 이 돌연변이의 종류와 특징을 쓰시오.'},
+   {pts:2, q:'비주형 가닥의 6번째 염기 C가 T로 치환되었을 때 단백질에 나타나는 변화와 돌연변이의 종류를 쓰고, 이 돌연변이와 중립 돌연변이의 차이점을 서술하시오.'},
+   {pts:2, q:'씨 없는 수박(3n)이 씨를 만들지 못하는 이유를 감수분열과 관련지어 서술하시오.'}
+  ]},
+  {pts:4, pre:'사람의 유전 형질 (가)는 3쌍의 대립유전자 A와 a, B와 b, D와 d에 의해 결정되며, (가)의 표현형은 유전자형에서 대문자로 표시되는 대립유전자의 수에 의해서만 결정된다. (단, 돌연변이와 교차는 고려하지 않는다.)', sub:[
+   {pts:2, q:'세 쌍의 유전자가 서로 다른 상염색체에 있을 때, 유전자형이 AaBbDd인 부모 사이에서 태어난 자녀에게서 나타날 수 있는 표현형의 최대 가짓수와, 자녀의 표현형이 부모와 같을 확률을 풀이와 함께 쓰시오.'},
+   {pts:2, q:'A와 B는 같은 염색체에, D는 다른 염색체에 있고, 부모 모두 A와 B가 상인연관(AB/ab)된 AaBbDd일 때, 자녀에게서 나타날 수 있는 표현형의 최대 가짓수와 자녀의 표현형이 부모와 같을 확률을 풀이와 함께 쓰시오.'}
+  ]}
+ ]}
+];
+
 /* ============================================================
    앱
    ============================================================ */
@@ -880,7 +1050,7 @@ function go(v) {
 }
 function render() {
   $('#rangeBtn').textContent = rangeLabel();
-  document.body.classList.toggle('running', view === 'mock' && mk.phase === 'run');
+  document.body.classList.toggle('running', view === 'mock' && (exOpen && ex ? ex.phase === 'run' : mk.phase === 'run'));
   ({home: renderHome, flash: renderFlash, check: renderCheck, quiz: renderQuiz, mock: renderMock, wrong: renderWrong})[view]();
 }
 
@@ -917,10 +1087,10 @@ function renderHome() {
       <button class="mode" data-act="go" data-v="flash"><b>플래시카드</b><span>${inR(cards)}장 · 앞면 보고 떠올리기</span></button>
       <button class="mode" data-act="go" data-v="check"><b>개념 확인</b><span>${inR(checks)}문항 · O/X와 빈칸 채우기</span></button>
       <button class="mode" data-act="go" data-v="quiz"><b>퀴즈</b><span>${inR(quiz)}문항 · 5지선다, 바로 해설</span></button>
-      <button class="mode" data-act="go" data-v="mock"><b>모의시험</b><span>시간 제한 · OMR 채점</span></button>
+      <button class="mode" data-act="go" data-v="mock"><b>모의시험</b><span>기출형 서술형 모의고사 · 무작위 시험</span></button>
     </div>
     ${CHAPTERS.map(ch => `<h2>${ch.name}</h2><div class="units">${unitRows(ch)}</div>`).join('')}
-    <div class="note"><b>기출 기반 모의고사 준비 중</b><br>지난 시험지를 보내면 실제 출제 유형에 맞춘 모의고사가 모의시험 탭에 추가됩니다.</div>
+    <div class="note"><b>2차 대비 모의고사 1회</b><br>1차 시험과 같은 형식(선다형 7 · 서술형 9)으로 만들었어요. 모의시험 탭에서 풀고 서술형 답안을 Claude에게 보내면 채점해 줘요.</div>
     <div class="row mt">${resetAsk
       ? `<span class="muted">학습 기록을 모두 지울까요?</span><button class="btn sm" data-act="resetYes">지우기</button><button class="btn ghost sm" data-act="resetNo">취소</button>`
       : `<button class="link" data-act="resetAsk">학습 기록 초기화</button>`}</div>`;
@@ -1138,17 +1308,18 @@ function mkSubmit() {
   if (view === 'mock') { render(); window.scrollTo(0, 0); }
 }
 function renderMock() {
+  if (exOpen && ex) { renderExam(); return; }
   const pool = quiz.filter(x => inRange(x.u)).length;
   if (mk.phase === 'setup') {
     const opts = [15, 20, 25].filter(v => v <= pool);
     if (!opts.length && pool) opts.push(pool);
     if (!opts.includes(mk.n)) mk.n = opts[opts.length - 1] || 0;
     app.innerHTML = `<h1>모의시험</h1>
+      ${renderExamList()}
+      <h2>무작위 모의시험</h2>
       <p class="lead">${esc(rangeLabel())} · 학습지 범위에서 무작위 출제 · 문항당 1분 30초</p>
-      ${pool ? `<h2>문항 수</h2>
-      <div class="seg" role="group" aria-label="문항 수">${opts.map(v => `<button data-act="mkN" data-n="${v}" aria-pressed="${mk.n === v}">${v}문항 · ${Math.round(v * 1.5)}분</button>`).join('')}</div>
-      <div class="mt-l"><button class="btn primary block" data-act="mkStart">시험 시작</button></div>` : empty('이 범위에는 문제가 없어요.')}
-      <div class="note"><b>기출 기반 모의고사</b><br>지난 시험지를 보내면 출제 경향·배점·문항 형식을 반영한 모의고사를 이곳에 추가합니다.</div>`;
+      ${pool ? `<div class="seg mt" role="group" aria-label="문항 수">${opts.map(v => `<button data-act="mkN" data-n="${v}" aria-pressed="${mk.n === v}">${v}문항 · ${Math.round(v * 1.5)}분</button>`).join('')}</div>
+      <div class="mt-l"><button class="btn primary block" data-act="mkStart">시험 시작</button></div>` : empty('이 범위에는 문제가 없어요.')}`;
     return;
   }
   const L = mk.list, done = mk.phase === 'done';
@@ -1192,6 +1363,156 @@ function renderMock() {
       : `<span id="mk-time" class="num">${fmt(mk.end - Date.now())}</span><span class="grow muted">답안 <b id="mk-count" class="num">${answeredN}</b> / ${L.length}</span><button class="btn primary sm" data-act="mkAsk">제출</button>`}
     </div></div>`;
 }
+
+/* ---------- 기출형 모의고사 ---------- */
+const LSX = LS + '.exam';
+let ex = null, exOpen = false, exAsk = false, exCopyMsg = '', exTimer = null, exSaveT = null;
+try { const r = localStorage.getItem(LSX); if (r) ex = JSON.parse(r); } catch (e) {}
+if (ex && !EXAMS.some(E => E.id === ex.id)) ex = null;
+if (ex && ex.phase === 'run') exOpen = true;
+const exSave = () => { try { ex ? localStorage.setItem(LSX, JSON.stringify(ex)) : localStorage.removeItem(LSX); } catch (e) {} };
+const exSaveSoon = () => { clearTimeout(exSaveT); exSaveT = setTimeout(exSave, 300); };
+const exam = () => EXAMS.find(E => E.id === ex.id);
+const r1 = n => Math.round(n * 10) / 10;
+const ptsHtml = p => `<span class="pts">(${p}점)</span>`;
+function tableHtml(d) {
+  if (!d) return '';
+  return `<div class="dtable"><div class="table-wrap"><table>${d.head ? `<thead><tr>${d.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${d.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${d.note ? `<p class="dnote">${esc(d.note)}</p>` : ''}</div>`;
+}
+function exMcqScore(E) { return r1(E.mcq.reduce((s, x, i) => s + (ex.mcq[i] === x.a ? x.pts : 0), 0)); }
+const exFrqTotal = E => E.frq.reduce((s, f) => s + f.sub.length, 0);
+const exFrqDone = E => E.frq.reduce((s, f, i) => s + f.sub.filter((_, j) => (ex.frq[i + '-' + j] || '').trim()).length, 0);
+function exTick() {
+  const el = document.getElementById('xk-time');
+  if (!el || !ex) return;
+  const left = ex.end - Date.now();
+  el.textContent = left > 0 ? fmt(left) : '시간 종료';
+  el.classList.toggle('low', left < 5 * 60000);
+}
+function exStartTimer() { clearInterval(exTimer); exTimer = setInterval(exTick, 1000); }
+function exCount() {
+  const E = exam(), el = document.getElementById('xk-count');
+  if (el) el.textContent = `선다 ${Object.keys(ex.mcq).length}/${E.mcq.length} · 서술 ${exFrqDone(E)}/${exFrqTotal(E)}`;
+}
+function exAnswerText() {
+  const E = exam();
+  const lines = [`[${E.title} 답안]`,
+    `선다형: ${E.mcq.map((x, i) => `${i + 1}번 ${ex.mcq[i] != null ? CIRC[ex.mcq[i]] : '-'}`).join(', ')} → 자동 채점 ${exMcqScore(E)} / 30점`, ''];
+  E.frq.forEach((f, i) => {
+    lines.push(`서술형 ${i + 1} [${f.pts}점]`);
+    f.sub.forEach((s, j) => lines.push(`${j + 1}) ${(ex.frq[i + '-' + j] || '').trim() || '(무응답)'}`));
+    lines.push('');
+  });
+  lines.push('채점 기준에 따라 서술형을 채점해줘.');
+  return lines.join('\n');
+}
+function renderExamList() {
+  return `<h2>기출형 모의고사 · 1차 시험 형식</h2>
+    <div class="modes one">${EXAMS.map(E => {
+      const mine = ex && ex.id === E.id ? ex : null;
+      const st = !mine ? '미응시' : mine.phase === 'run' ? '푸는 중 · 이어서 풀기'
+        : `선다형 ${r1(E.mcq.reduce((s, x, i) => s + (mine.mcq[i] === x.a ? x.pts : 0), 0))}점` + (mine.frqScore != null ? ` · 서술형 ${mine.frqScore}점` : ' · 서술형 채점 대기');
+      return `<button class="mode" data-act="exOpen" data-id="${E.id}"><b>${esc(E.title)}</b>
+        <span>선다형 ${E.mcq.length}문항 30점 · 서술형 ${E.frq.length}문항 70점 · ${E.min}분</span>
+        <span>${esc(E.desc)}</span><span class="state ${mine ? '' : 'again'}">${st}</span></button>`;
+    }).join('')}</div>`;
+}
+function renderExam() {
+  const E = exam(), done = ex.phase === 'done';
+  const mcq = E.mcq.map((x, i) => `<section class="mq" id="xq-${i}">
+      <div class="mq-n">${i + 1}.</div>
+      <div>${x.pre ? `<p class="stem">${esc(x.pre)}</p>` : ''}${tableHtml(x.data)}
+        <p class="stem">${esc(x.q)} ${ptsHtml(x.pts)}</p>
+        <div class="bogi"><span class="bogi-label">보기</span>${esc(x.bogi)}</div>
+        <div class="opts">${x.o.map((t, j) => {
+          let cls = '';
+          if (done) cls = j === x.a ? 'right' : j === ex.mcq[i] ? 'wrong' : '';
+          else if (ex.mcq[i] === j) cls = 'sel';
+          return `<button class="opt ${cls}" data-act="exPick" data-q="${i}" data-i="${j}" ${done ? 'disabled' : ''}><span class="n">${CIRC[j]}</span><span>${esc(t)}</span></button>`;
+        }).join('')}</div>
+        ${done ? `<div class="fb ${ex.mcq[i] === x.a ? '' : 'bad'}"><div class="fb-head"><span class="mark">${ex.mcq[i] === x.a ? '정답' : ex.mcq[i] == null ? '미응답' : '오답'}</span><span class="muted">정답 ${CIRC[x.a]}</span></div><p class="ex">${esc(x.ex)}</p></div>` : ''}
+      </div></section>`).join('');
+  const frq = E.frq.map((f, i) => `<section class="fq" id="xf-${i}">
+      <h3>서술형 ${i + 1}. <span class="pts">[총 ${f.pts}점]</span></h3>
+      ${f.pre ? `<p class="stem">${esc(f.pre)}</p>` : ''}${tableHtml(f.data)}
+      ${f.sub.map((s, j) => {
+        const k = i + '-' + j, v = ex.frq[k] || '';
+        return `<div class="fsub"><p class="stem">${j + 1}) ${esc(s.q)} ${ptsHtml(s.pts)}</p>${tableHtml(s.data)}
+          ${done ? `<div class="fans ${v.trim() ? '' : 'none'}">${esc(v.trim() || '(무응답)')}</div>`
+                 : `<textarea id="xa-${k}" data-frq="${k}" rows="4" placeholder="답안을 입력하세요" aria-label="서술형 ${i + 1}-${j + 1} 답안">${esc(v)}</textarea>`}</div>`;
+      }).join('')}</section>`).join('');
+  const cell = (x, i) => {
+    const cls = done ? (ex.mcq[i] === x.a ? 'ok' : 'no') : (ex.mcq[i] != null ? 'on' : '');
+    return `<button class="omr-cell ${cls}" data-act="exJump" data-i="${i}" aria-label="${i + 1}번">${i + 1}</button>`;
+  };
+  if (done) {
+    const m = exMcqScore(E), f = ex.frqScore;
+    app.innerHTML = `<div class="result">
+        <span class="score-mark">${f == null ? '선다형 채점 완료' : r1(m + f) >= 90 ? '1등급 페이스!' : r1(m + f) >= 70 ? '조금만 더' : '복습 필요'}</span>
+        <div class="score"><b>${f == null ? m : r1(m + f)}</b><span>${f == null ? '/ 30점' : '/ 100점'}</span></div>
+        <p class="lead mt-s">선다형 ${m} / 30 · 서술형 ${f == null ? '채점 대기' : f + ' / 70'}</p></div>
+      <h2>서술형 채점 받기</h2>
+      <p class="lead">아래 답안을 복사해서 Claude와의 대화에 붙여 넣으면 채점 기준에 따라 점수를 매겨 줘요. 그림이나 표는 종이에 그려서 사진으로 보내도 돼요.</p>
+      <textarea id="xs-copy" class="xs-copy" readonly rows="8" aria-label="답안 전체">${esc(exAnswerText())}</textarea>
+      <div class="row mt-s"><button class="btn primary sm" data-act="exCopy">답안 복사</button><span class="muted" id="xs-msg">${esc(exCopyMsg)}</span></div>
+      <h2>채점 결과 입력</h2>
+      <form class="blank-form" data-form="xs"><input id="xs-input" type="number" inputmode="decimal" min="0" max="70" step="0.1" placeholder="서술형 점수 (0~70)" value="${f == null ? '' : f}" aria-label="서술형 점수"><button class="btn primary" type="submit">저장</button></form>
+      <h2>선다형 답안</h2><div class="omr">${E.mcq.map(cell).join('')}</div>
+      ${mcq}
+      <h2>서술형 답안</h2>${frq}
+      <div class="row mt-l">${exAsk
+        ? `<span class="grow">답안을 모두 지우고 다시 풀까요?</span><button class="btn sm" data-act="exAskNo">취소</button><button class="btn primary sm" data-act="exRetry">다시 풀기</button>`
+        : `<button class="btn" data-act="exClose">목록으로</button><button class="btn" data-act="exAskRetry">다시 풀기</button>`}</div>`;
+    return;
+  }
+  const unans = E.mcq.length - Object.keys(ex.mcq).length + exFrqTotal(E) - exFrqDone(E);
+  app.innerHTML = `<h1>${esc(E.title)}</h1>
+    <p class="lead">선다형 ${E.mcq.length}문항 30점 · 서술형 ${E.frq.length}문항 70점 · ${E.min}분 · 답안은 자동 저장돼요</p>
+    <div class="omr" id="xk-omr">${E.mcq.map(cell).join('')}</div>
+    ${mcq}
+    <h2 class="sec">서술형</h2>
+    ${frq}
+    <div class="row mt-l"><button class="btn ghost sm" data-act="exClose">나가기 (답안 유지)</button></div>
+    <div class="mbar"><div class="mbar-in">${exAsk
+      ? `<span class="grow">${unans ? unans + '문항이 비어 있어요. ' : ''}제출하면 수정할 수 없어요.</span><button class="btn sm" data-act="exAskNo">계속 풀기</button><button class="btn primary sm" data-act="exSubmit">제출</button>`
+      : `<span id="xk-time" class="num"></span><span class="grow muted" id="xk-count"></span><button class="btn primary sm" data-act="exAskSubmit">제출</button>`}
+    </div></div>`;
+  exTick(); exCount();
+}
+function renderExamKeep() { const y = window.scrollY; renderExam(); window.scrollTo(0, y); }
+const EXACT = {
+  exOpen: d => {
+    const E = EXAMS.find(x => x.id === d.id);
+    if (!ex || ex.id !== E.id) { const t = Date.now(); ex = {id: E.id, phase: 'run', mcq: {}, frq: {}, start: t, end: t + E.min * 60000, frqScore: null}; exSave(); }
+    exOpen = true; exAsk = false; exCopyMsg = '';
+    if (ex.phase === 'run') exStartTimer();
+    render(); window.scrollTo(0, 0);
+  },
+  exClose: () => { exSave(); exOpen = false; exAsk = false; render(); window.scrollTo(0, 0); },
+  exPick: d => {
+    const q = +d.q, i = +d.i; ex.mcq[q] = i; exSave();
+    document.querySelectorAll(`#xq-${q} .opt`).forEach((b, j) => b.classList.toggle('sel', j === i));
+    const c = document.querySelectorAll('#xk-omr .omr-cell')[q]; if (c) c.classList.add('on');
+    exCount();
+  },
+  exJump: d => { const el = document.getElementById('xq-' + d.i); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); },
+  exAskSubmit: () => { exAsk = true; renderExamKeep(); },
+  exAskNo: () => { exAsk = false; ex.phase === 'run' ? renderExamKeep() : renderExam(); },
+  exSubmit: () => {
+    clearInterval(exTimer); exAsk = false;
+    ex.phase = 'done'; ex.used = Date.now() - ex.start; exSave();
+    render(); window.scrollTo(0, 0);
+  },
+  exCopy: () => {
+    const ta = document.getElementById('xs-copy'), msg = document.getElementById('xs-msg');
+    const fallback = () => { ta.focus(); ta.select(); exCopyMsg = '선택됐어요. 길게 눌러 복사하세요.'; msg.textContent = exCopyMsg; };
+    try {
+      navigator.clipboard.writeText(ta.value).then(() => { exCopyMsg = '복사했어요. 대화창에 붙여 넣으세요.'; msg.textContent = exCopyMsg; }, fallback);
+    } catch (e) { fallback(); }
+  },
+  exAskRetry: () => { exAsk = true; renderExamKeep(); },
+  exRetry: () => { const id = ex.id; ex = null; exAsk = false; EXACT.exOpen({id}); }
+};
 
 /* ---------- 오답노트 ---------- */
 let wrongAsk = false;
@@ -1308,6 +1629,13 @@ const ACT = {
   }
 };
 function renderMockKeep() { const y = window.scrollY; renderMock(); window.scrollTo(0, y); }
+Object.assign(ACT, EXACT);
+document.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.frq;
+  if (k && ex && ex.phase === 'run') { ex.frq[k] = e.target.value; exSaveSoon(); exCount(); }
+});
+window.addEventListener('pagehide', exSave);
+document.addEventListener('visibilitychange', () => { if (document.hidden) exSave(); });
 
 document.addEventListener('click', e => {
   if (e.target === sheet) { closeRange(); return; }
@@ -1318,6 +1646,11 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
+  if (e.target.dataset.form === 'xs' && ex) {
+    const v = parseFloat($('#xs-input').value);
+    if (!isNaN(v)) { ex.frqScore = Math.max(0, Math.min(70, r1(v))); exSave(); renderExam(); window.scrollTo(0, 0); }
+    return;
+  }
   if (e.target.dataset.form === 'ck' && ck && ck.ans == null) {
     const v = $('#ck-input').value.trim();
     const x = ck.list[ck.i];
@@ -1349,6 +1682,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter') { const nb = document.getElementById('nextBtn'); if (nb) { e.preventDefault(); nb.click(); } }
 });
 
+if (exOpen) exStartTimer();
 go('home');
 </script>
 <script>
